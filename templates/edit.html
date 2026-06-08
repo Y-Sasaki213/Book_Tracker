@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+  <h2>本を編集</h2>
+
+  <form method="POST">
+
+    <!-- タイトル -->
+    <input type="text" name="title" value="{{ book.title }}" required><br>
+
+    <!-- 著者 -->
+    <input type="text" name="author" value="{{ book.author }}"><br>
+
+    <!-- ジャンル -->
+    <select name="genre">
+      <option value="novel" {% if book.genre == "novel" %}selected{% endif %}>小説</option>
+      <option value="business" {% if book.genre == "business" %}selected{% endif %}>ビジネス</option>
+      <option value="tech" {% if book.genre == "tech" %}selected{% endif %}>IT・技術</option>
+      <option value="self_dev" {% if book.genre == "self_dev" %}selected{% endif %}>自己啓発</option>
+    </select><br>
+
+    <!-- ステータス -->
+    <select name="status">
+      <option value="want_to_read" {% if book.status == "want_to_read" %}selected{% endif %}>読みたい</option>
+      <option value="owned_unread" {% if book.status == "owned_unread" %}selected{% endif %}>未読</option>
+      <option value="reading" {% if book.status == "reading" %}selected{% endif %}>読書中</option>
+      <option value="finished" {% if book.status == "finished" %}selected{% endif %}>読了</option>
+    </select><br>
+
+    <!-- メモ -->
+    <textarea name="memo">{{ book.memo }}</textarea><br>
+
+    <button type="submit">更新</button>
+
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+  <h2>本を追加</h2>
+
+  <form method="POST">
+
+    <input type="text" name="title" placeholder="タイトル" required><br>
+    <input type="text" name="author" placeholder="著者"><br>
+
+    <select name="genre">
+      <option value="novel">小説</option>
+      <option value="business">ビジネス</option>
+      <option value="tech">IT・技術</option>
+      <option value="self_dev">自己啓発</option>
+    </select><br>
+
+    <select name="status">
+      <option value="want_to_read">読みたい</option>
+      <option value="owned_unread">未読</option>
+      <option value="reading">読書中</option>
+      <option value="finished">読了</option>
+    </select><br>
+
+    <textarea name="memo" placeholder="メモ"></textarea><br>
+
+    <button type="submit">保存</button>
+
+  </form>
+</div>
+
+{% endblock %}
+``

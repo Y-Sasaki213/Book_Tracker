@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ✅ 使い方 -->
+<div class="guide">
+  <h3>How to Use</h3>
+  <p>
+    ・本を追加から登録できます<br>
+    ・ステータスで読書状況を管理できます<br>
+    ・並び替えや絞り込みが可能です
+  </p>
+</div>
+
+<!-- ✅ ソート＆フィルタ -->
+<div class="controls">
+  <form method="GET">
+
+    <!-- ソート -->
+    <select name="sort">
+      <option value="">並び替え</option>
+      <option value="title">あいうえお順</option>
+      <option value="created">登録順</option>
+      <option value="status">ステータス順</option>
+    </select>
+
+    <!-- フィルタ -->
+    <select name="status">
+      <option value="">すべて</option>
+      <option value="want_to_read">読みたい</option>
+      <option value="owned_unread">未読</option>
+      <option value="reading">読書中</option>
+      <option value="finished">読了</option>
+    </select>
+
+    <button type="submit">適用</button>
+  </form>
+</div>
+
+<br>
+
+<!-- ✅ 折りたたみボタン -->
+<button onclick="toggleList()">📚 リスト表示/非表示</button>
+
+<br><br>
+
+<!-- ✅ 本一覧（ここ1箇所だけ！！） -->
+<div id="book-list">
+  <div class="card-list">
+
+    {% for book in books %}
+    <div class="card">
+
+      <h2>{{ book.title }}</h2>
+      <p class="author">{{ book.author }}</p>
+
+      <p class="status {{ book.status }}">
+        {{ STATUS_LABEL[book.status] }}
+      </p>
+
+      <!-- ✅ メモ表示 -->
+      {% if book.memo %}
+      <p class="memo">{{ book.memo }}</p>
+      {% endif %}
+
+      <div class="actions">
+        <a href="/edit/{{ book.id }}">Edit</a>
+        <a href="/delete/{{ book.id }}">Delete</a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<!-- ✅ JavaScript（ページ内でOK） -->
+<script>
+function toggleList() {
+  const el = document.getElementById("book-list");
+
+  if (el.style.display === "none") {
+    el.style.display = "block";
+  } else {
+    el.style.display = "none";
+  }
+}
+</script>
+
+{% endblock %}
