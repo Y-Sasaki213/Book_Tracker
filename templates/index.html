@@ -12,39 +12,17 @@
   </p>
 </div>
 
-<!-- ✅ ソート＆フィルタ -->
-<div class="controls">
-  <form method="GET">
+<!-- ✅ 絞り込みボタン -->
+<button onclick="openFilter()" class="filter-btn">
+  絞り込み
+</button>
 
-    <!-- ソート -->
-    <select name="sort">
-      <option value="">並び替え</option>
-      <option value="title">あいうえお順</option>
-      <option value="created">登録順</option>
-      <option value="status">ステータス順</option>
-    </select>
 
-    <!-- フィルタ -->
-    <select name="status">
-      <option value="">すべて</option>
-      <option value="want_to_read">読みたい</option>
-      <option value="owned_unread">未読</option>
-      <option value="reading">読書中</option>
-      <option value="finished">読了</option>
-    </select>
 
-    <button type="submit">適用</button>
-  </form>
-</div>
-
-<br>
-
-<!-- ✅ 折りたたみボタン -->
+<!-- ✅ 折りたたみ -->
 <button onclick="toggleList()">📚 リスト表示/非表示</button>
 
-<br><br>
-
-<!-- ✅ 本一覧（ここ1箇所だけ！！） -->
+<!-- ✅ 本一覧 -->
 <div id="book-list">
   <div class="card-list">
 
@@ -58,7 +36,6 @@
         {{ STATUS_LABEL[book.status] }}
       </p>
 
-      <!-- ✅ メモ表示 -->
       {% if book.memo %}
       <p class="memo">{{ book.memo }}</p>
       {% endif %}
@@ -74,16 +51,105 @@
   </div>
 </div>
 
-<!-- ✅ JavaScript（ページ内でOK） -->
+<!-- ✅ JS -->
 <script>
 function toggleList() {
   const el = document.getElementById("book-list");
+  el.style.display = (el.style.display === "none") ? "block" : "none";
+}
+</script>
 
-  if (el.style.display === "none") {
-    el.style.display = "block";
-  } else {
-    el.style.display = "none";
-  }
+<!-- ✅ ✅ モーダル -->
+<div id="filter-modal" class="filter-modal">
+
+  <div class="filter-panel">
+
+    <!-- ✅ ヘッダー -->
+    <div class="filter-header">
+      <h2>絞り込み</h2>
+      <span onclick="closeFilter()" class="close-btn">✖</span>
+    </div>
+
+    <!-- ✅ ★これが最重要（form開始） -->
+    <form method="GET" action="{{ url_for('index') }}">
+
+      <!-- ✅ スクロール部分 -->
+      <div class="filter-content">
+
+        <h3>ジャンル</h3>
+
+        <label>
+          <input type="checkbox" name="genre" value="novel">
+          <span>小説</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="genre" value="business">
+          <span>ビジネス</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="genre" value="tech">
+          <span>IT・技術</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="genre" value="self_dev">
+          <span>自己啓発</span>
+        </label>
+
+        <h3>状態</h3>
+
+        <label>
+          <input type="checkbox" name="status" value="want_to_read">
+          <span>読みたい</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="status" value="owned_unread">
+          <span>未読</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="status" value="reading">
+          <span>読書中</span>
+        </label>
+
+        <label>
+          <input type="checkbox" name="status" value="finished">
+          <span>読了</span>
+        </label>
+
+        <h3>並び替え</h3>
+
+        <select name="sort">
+          <option value="">なし</option>
+          <option value="title">タイトル順</option>
+          <option value="created">登録順</option>
+          <option value="status">ステータス順</option>
+        </select>
+
+      </div>
+
+      <!-- ✅ ボタンは必ずformの中 -->
+      <div class="filter-actions">
+        <button type="reset">クリア</button>
+        <button type="submit">絞り込む</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- ✅ モーダル制御 -->
+<script>
+function openFilter() {
+  document.getElementById("filter-modal").classList.add("active");
+}
+
+function closeFilter() {
+  document.getElementById("filter-modal").classList.remove("active");
 }
 </script>
 

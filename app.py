@@ -21,24 +21,31 @@ STATUS_LABEL = {
 
 
 # 一覧
+
 @app.route("/")
 def index():
     sort = request.args.get("sort")
-    status_filter = request.args.get("status")
+    genres = request.args.getlist("genre")
+    statuses = request.args.getlist("status")
 
     query = Book.query
 
-    # フィルタ
-    if status_filter:
-        query = query.filter_by(status=status_filter)
+    # ✅ ジャンルフィルタ
+    if genres:
+        query = query.filter(Book.genre.in_(genres))
 
-    # ソート
+    # ✅ ステータスフィルタ
+    if statuses:
+        query = query.filter(Book.status.in_(statuses))
+
+    # ✅ ソート
     if sort == "title":
         query = query.order_by(Book.title)
+
     elif sort == "created":
         query = query.order_by(Book.id.desc())
+
     elif sort == "status":
-        # ステータス順
         order = {
             "want_to_read": 1,
             "owned_unread": 2,
@@ -51,10 +58,7 @@ def index():
     books = query.all()
     return render_template("index.html", books=books, STATUS_LABEL=STATUS_LABEL)
 
-
-
 # 登録
-@app.route("/create", methods=["GET", "POST"])
 @app.route("/create", methods=["GET", "POST"])
 def create():
     error = None
